@@ -21,6 +21,9 @@ namespace Ma3alem
         [SerializeField] private Sprite shishaSprite;
         [SerializeField] private Sprite menuLedge;
         private const string OfficialSlogan = "اللي أبوه صعيدي ميخافِش!";
+        public const string LanguageKey = "BorgAsyut.Language.v1";
+        private bool english;
+        private string L(string ar, string en) => english ? en : ar;
         private GameManager game;
         private AudioManager sound;
         private RectTransform root;
@@ -45,6 +48,8 @@ namespace Ma3alem
         private float zoneUntil;
         private int announcedZone = -1;
         private static readonly string[] ZoneNames = { "بلكونة بنت الجيران", "لحن الموزايكو", "سوبر لوكس", "توت عنخ هموت" };
+        private static readonly string[] EnglishZones = { "Neighbor Girl’s Balcony", "Mosaic Melody", "Super Lux", "Tut Ankh Hamoot" };
+        private static readonly string[] EnglishCombos = { "Nice!", "Great!", "Keep going!", "Amazing!" };
         private static readonly string[] ZoneOrder = { "الأولى", "الثانية", "الثالثة", "الرابعة" };
         private static readonly string[] ComboMessages = { "عاش يا واد!", "يا سلام!", "كمل يا بطل!", "يا ساتر!" };
         private float shownDanger;
@@ -60,6 +65,7 @@ namespace Ma3alem
         public void Initialize(GameManager gameManager, AudioManager audioManager)
         {
             game = gameManager; sound = audioManager;
+            english = PlayerPrefs.GetInt(LanguageKey, 0) == 1;
             solidFill = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one * 0.5f);
             font = TMP_FontAsset.CreateFontAsset(arabicFont, 48, 5, GlyphRenderMode.SDFAA, 1024, 1024, AtlasPopulationMode.Dynamic);
             font.isMultiAtlasTexturesEnabled = true;
@@ -115,6 +121,7 @@ namespace Ma3alem
             label.font = font; label.fontSize = size; label.alignment = TextAlignmentOptions.Center;
             label.color = Ink; label.raycastTarget = false; label.richText = false;
             label.textWrappingMode = TextWrappingModes.NoWrap;
+            if (english) { label.enableAutoSizing = true; label.fontSizeMin = Mathf.Min(12, size); label.fontSizeMax = size; }
             SetText(label, caption);
             return label;
         }
@@ -194,21 +201,34 @@ namespace Ma3alem
             if (kasra >= 0 && kasra + 1 < slogan.text.Length)
                 slogan.text = slogan.text.Remove(kasra, 1).Insert(kasra + 1, "\u0650");
             var card = Rect("Menu buttons", root, new Vector2(0, -65), new Vector2(420, 370));
-            Button first = Button(card.transform, "العب", 120, game.Restart);
-            Button(card.transform, "طريقة اللعب", 44, Help);
-            Button(card.transform, "الصوت", -32, SoundPanel);
+            Button first = Button(card.transform, L("العب", "Play"), 120, game.Restart);
+            Button(card.transform, L("طريقة اللعب", "How to play"), 44, Help);
+            Button(card.transform, L("الصوت", "Sound"), -32, SoundPanel);
             #if !UNITY_WEBGL || UNITY_EDITOR
-            Button(card.transform, "خروج", -108, Quit);
+            Button(card.transform, L("خروج", "Quit"), -108, Quit);
             #endif
             var record = Panel(card.transform, new Vector2(0, -172), new Vector2(310, 40));
-            Label(record.transform, $"أعلى نتيجة: {game.Scores.Best}", Vector2.zero, 22);
+            Label(record.transform, L($"أعلى نتيجة: {game.Scores.Best}", $"Best: {game.Scores.Best}"), Vector2.zero, 22);
             var credit = Panel(root, new Vector2(0, -311), new Vector2(770, 48));
             var creditsButton = credit.gameObject.AddComponent<Button>();
             creditsButton.onClick.AddListener(() => { sound.Click(); Credits(); });
-            var creator = Label(credit.transform, "تطوير وإخراج إبداعي: محمد الحسين", Vector2.zero, 20);
+            var creator = Label(credit.transform, L("تطوير وإخراج إبداعي: محمد الحسين", "Developer & creative director: Mohamad El Hussein"), Vector2.zero, 20);
             creator.name = "Developer credit";
             creator.rectTransform.sizeDelta = new Vector2(730, 44);
             creator.enableAutoSizing = true; creator.fontSizeMin = 14; creator.fontSizeMax = 20;
+            var language = Button(root, english ? "العربية" : "English", 0, () =>
+            {
+                english = !english;
+                PlayerPrefs.SetInt(LanguageKey, english ? 1 : 0);
+                PlayerPrefs.Save();
+                Show(game.State);
+            });
+            language.name = "Language toggle";
+            var languageRect = language.GetComponent<RectTransform>();
+            languageRect.anchorMin = languageRect.anchorMax = Vector2.one;
+            languageRect.anchoredPosition = new Vector2(-100, -40);
+            languageRect.sizeDelta = new Vector2(180, 52);
+            language.GetComponentInChildren<TMPro.TextMeshProUGUI>().fontSize = 20;
             Select(first);
         }
 
@@ -216,14 +236,14 @@ namespace Ma3alem
         {
             Clear();
             var card = Panel(root, Vector2.zero, new Vector2(850, 600));
-            Label(card.transform, "فريق العمل", new Vector2(0, 232), 36).color = Gold;
+            Label(card.transform, L("فريق العمل", "Credits"), new Vector2(0, 232), 36).color = Gold;
             Label(card.transform, "محمد الحسين", new Vector2(0, 158), 38);
             Label(card.transform, "Mohamad El Hussein", new Vector2(0, 98), 30);
             Label(card.transform, "Developer · Game Creator · Game Designer", new Vector2(0, 32), 22);
             Label(card.transform, "Programmer · Creative Director & Producer", new Vector2(0, -12), 22);
             Label(card.transform, "Unity · RTLTMPro · Lemonada · Noto", new Vector2(0, -88), 20);
-            Label(card.transform, "التراخيص وحقوق الأصول مرفقة مع اللعبة", new Vector2(0, -132), 20);
-            Select(Button(card.transform, "رجوع", -226, () => Show(game.State)));
+            Label(card.transform, L("التراخيص وحقوق الأصول مرفقة مع اللعبة", "Asset licenses are included with the game"), new Vector2(0, -132), 20);
+            Select(Button(card.transform, L("رجوع", "Back"), -226, () => Show(game.State)));
         }
 
         private void Hud()
@@ -232,7 +252,7 @@ namespace Ma3alem
             scoreText = Label(points.transform, "", Vector2.zero, 20);
             var record = Panel(root, new Vector2(195, 321), new Vector2(275, 44));
             bestText = Label(record.transform, "", Vector2.zero, 18);
-            var pause = Button(root, "إيقاف", 302, game.TogglePause);
+            var pause = Button(root, L("إيقاف", "Pause"), 302, game.TogglePause);
             pause.GetComponent<RectTransform>().anchoredPosition = new Vector2(-530, 321);
             pause.GetComponent<RectTransform>().sizeDelta = new Vector2(145, 44);
             UpdateScore(game.Scores.Score);
@@ -254,7 +274,7 @@ namespace Ma3alem
             {
                 TouchHint("Touch left", "◀", 0.04f, 0.18f);
                 TouchHint("Touch right", "▶", 0.20f, 0.34f);
-                TouchHint("Touch jump", "اقفز", 0.78f, 0.96f);
+                TouchHint("Touch jump", L("اقفز", "Jump"), 0.78f, 0.96f);
             }
         }
 
@@ -297,7 +317,7 @@ namespace Ma3alem
             dangerMarker = marker.rectTransform;
             var caption = Panel(holder, new Vector2(0, -143), new Vector2(90, 34));
             caption.sprite = solidFill; caption.color = new Color(0.035f, 0.065f, 0.075f, 0.97f);
-            dangerLabel = Label(caption.transform, "أمان", Vector2.zero, 21);
+            dangerLabel = Label(caption.transform, L("أمان", "Safe"), Vector2.zero, 21);
             dangerLabel.rectTransform.sizeDelta = new Vector2(88, 32);
             dangerLabel.fontStyle = FontStyles.Bold;
             dangerLabel.color = new Color(1, 0.94f, 0.81f);
@@ -323,7 +343,7 @@ namespace Ma3alem
             if (shownDanger > 0.75f) dangerColor.a = 0.94f + 0.06f * Mathf.Sin(Time.unscaledTime * 6);
             dangerFill.color = dangerColor;
             int band = shownDanger < 0.45f ? 0 : shownDanger < 0.75f ? 1 : 2;
-            if (band != dangerBand) { dangerBand = band; SetText(dangerLabel, band == 0 ? "أمان" : band == 1 ? "خلي بالك" : "اجري!"); }
+            if (band != dangerBand) { dangerBand = band; SetText(dangerLabel, band == 0 ? L("أمان", "Safe") : band == 1 ? L("خلي بالك", "Caution") : L("اجري!", "Run!")); }
             for (int i = 0; i < smoke.Length; i++)
             {
                 float phase = (Time.unscaledTime * 0.5f + i / 3f) % 1;
@@ -331,11 +351,11 @@ namespace Ma3alem
                 smokeImages[i].color = new Color(0.91f, 0.90f, 0.85f, Mathf.InverseLerp(0.4f, 1, shownDanger) * (1 - phase) * 0.65f);
             }
             if (zoneLabel == null) return;
-            if (shownFloor != game.CurrentFloor) { shownFloor = game.CurrentFloor; SetText(floorLabel, $"الدور: {Mathf.Max(1, shownFloor)}"); }
+            if (shownFloor != game.CurrentFloor) { shownFloor = game.CurrentFloor; SetText(floorLabel, L($"الدور: {Mathf.Max(1, shownFloor)}", $"Floor: {Mathf.Max(1, shownFloor)}")); }
             if (shownZone != game.CurrentZone)
             {
                 shownZone = game.CurrentZone;
-                SetText(zoneLabel, $"المرحلة {ZoneOrder[shownZone]}: {ZoneNames[shownZone]}");
+                SetText(zoneLabel, L($"المرحلة {ZoneOrder[shownZone]}: {ZoneNames[shownZone]}", $"Stage {shownZone + 1}: {EnglishZones[shownZone]}"));
                 if (announcedZone != shownZone)
                 {
                     announcedZone = shownZone;
@@ -356,35 +376,35 @@ namespace Ma3alem
         {
             if (comboLabel == null) return;
             comboUntil = count > 0 ? Time.time + 2 : 0;
-            SetText(comboLabel, count > 0 ? $"{ComboMessages[Mathf.Min(count - 1, 3)]} ×{count}  +{game.Scores.Combo.Bonus}" : "");
+            SetText(comboLabel, count > 0 ? $"{(english ? EnglishCombos : ComboMessages)[Mathf.Min(count - 1, 3)]} ×{count}  +{game.Scores.Combo.Bonus}" : "");
         }
         private void ShowHighJump()
         {
             if (comboLabel == null || game.Scores.Combo.Count > 0) return;
             comboUntil = Time.time + 1.2f;
-            SetText(comboLabel, "يا ساتر! قفزة جامدة!");
+            SetText(comboLabel, L("يا ساتر! قفزة جامدة!", "What a jump!"));
         }
 
         private void UpdateScore(int score)
         {
-            if (scoreText != null) SetText(scoreText, $"النقاط: {score}");
-            if (bestText != null) SetText(bestText, $"أعلى نتيجة: {Mathf.Max(game.Scores.Best, score)}");
+            if (scoreText != null) SetText(scoreText, L($"النقاط: {score}", $"Score: {score}"));
+            if (bestText != null) SetText(bestText, L($"أعلى نتيجة: {Mathf.Max(game.Scores.Best, score)}", $"Best: {Mathf.Max(game.Scores.Best, score)}"));
         }
 
         private void Results(GameState state)
         {
             bool paused = state == GameState.Paused;
             var card = Panel(root, Vector2.zero, new Vector2(470, 590));
-            Label(card.transform, "برج أسيوط", new Vector2(0, 250), 25);
-            Label(card.transform, paused ? "استراحة صغيرة" : "اتقفشت يا واد!", new Vector2(0, 200), 42).color = Gold;
-            Label(card.transform, $"النقاط: {game.Scores.Score}", new Vector2(0, 145), 33);
-            Label(card.transform, $"أعلى نتيجة: {game.Scores.Best}", new Vector2(0, 96), 25);
-            Button first = paused ? Button(card.transform, "كمل", 16, game.TogglePause)
-                : Button(card.transform, "العب تاني", 16, game.Restart);
-            if (paused) Button(card.transform, "إعادة", -49, game.Restart);
-            Button(card.transform, "القائمة الرئيسية", paused ? -114 : -49, game.MainMenu);
-            Button(card.transform, "الصوت", paused ? -179 : -114, SoundPanel);
-            Label(card.transform, paused ? "اضغط Esc علشان تكمل" : "اضغط R علشان تعيد", new Vector2(0, -247), 20);
+            Label(card.transform, L("برج أسيوط", "Borg Asyut"), new Vector2(0, 250), 25);
+            Label(card.transform, paused ? L("استراحة صغيرة", "Paused") : L("اتقفشت يا واد!", "You got caught!"), new Vector2(0, 200), 42).color = Gold;
+            Label(card.transform, L($"النقاط: {game.Scores.Score}", $"Score: {game.Scores.Score}"), new Vector2(0, 145), 33);
+            Label(card.transform, L($"أعلى نتيجة: {game.Scores.Best}", $"Best: {game.Scores.Best}"), new Vector2(0, 96), 25);
+            Button first = paused ? Button(card.transform, L("كمل", "Resume"), 16, game.TogglePause)
+                : Button(card.transform, L("العب تاني", "Play again"), 16, game.Restart);
+            if (paused) Button(card.transform, L("إعادة", "Restart"), -49, game.Restart);
+            Button(card.transform, L("القائمة الرئيسية", "Main menu"), paused ? -114 : -49, game.MainMenu);
+            Button(card.transform, L("الصوت", "Sound"), paused ? -179 : -114, SoundPanel);
+            Label(card.transform, PlayerController.TouchControlsAvailable ? L("استخدم الأزرار", "Use the buttons") : paused ? L("اضغط Esc علشان تكمل", "Press Esc to resume") : L("اضغط R علشان تعيد", "Press R to restart"), new Vector2(0, -247), 20);
             Select(first);
             CreateDangerMeter();
         }
@@ -392,25 +412,25 @@ namespace Ma3alem
         private void Help()
         {
             Clear(); var card = Panel(root, Vector2.zero, new Vector2(800, 600));
-            Label(card.transform, "طريقة اللعب", new Vector2(0, 220), 36).color = Gold;
-            Label(card.transform, PlayerController.TouchControlsAvailable ? "اتحرك بأزرار اليمين والشمال" : "اتحرك بالأسهم أو بالحروف A و D", new Vector2(0, 126), 22);
-            Label(card.transform, PlayerController.TouchControlsAvailable ? "اضغط زر القفز وطوّل الضغطة علشان تعلى" : "اضغط مسافة للقفز... وطوّل الضغطة علشان تعلى", new Vector2(0, 65), 21);
-            Label(card.transform, "اجري أسرع واقفز أعلى... واعمل شقلباظ!", new Vector2(0, 4), 22);
-            Label(card.transform, "الكاميرا بتطلع... لو وقعت تحتها اللعبة بتخلص", new Vector2(0, -57), 21);
-            Label(card.transform, PlayerController.TouchControlsAvailable ? "اضغط إيقاف علشان توقف اللعبة" : "Esc للإيقاف | Alt + Enter لملء الشاشة", new Vector2(0, -118), 21);
-            Select(Button(card.transform, "رجوع", -225, () => Show(game.State)));
+            Label(card.transform, L("طريقة اللعب", "How to play"), new Vector2(0, 220), 36).color = Gold;
+            Label(card.transform, PlayerController.TouchControlsAvailable ? L("اتحرك بأزرار اليمين والشمال", "Use the left and right buttons") : L("اتحرك بالأسهم أو بالحروف A و D", "Move with arrows or A / D"), new Vector2(0, 126), 22);
+            Label(card.transform, PlayerController.TouchControlsAvailable ? L("اضغط زر القفز وطوّل الضغطة علشان تعلى", "Hold Jump to leap higher") : L("اضغط مسافة للقفز... وطوّل الضغطة علشان تعلى", "Hold Space to jump higher"), new Vector2(0, 65), 21);
+            Label(card.transform, L("اجري أسرع واقفز أعلى... واعمل شقلباظ!", "Run faster, jump higher and flip!"), new Vector2(0, 4), 22);
+            Label(card.transform, L("الكاميرا بتطلع... لو وقعت تحتها اللعبة بتخلص", "Stay above the rising camera"), new Vector2(0, -57), 21);
+            Label(card.transform, PlayerController.TouchControlsAvailable ? L("اضغط إيقاف علشان توقف اللعبة", "Tap Pause to stop the game") : L("Esc للإيقاف | Alt + Enter لملء الشاشة", "Esc: pause | Alt + Enter: fullscreen"), new Vector2(0, -118), 21);
+            Select(Button(card.transform, L("رجوع", "Back"), -225, () => Show(game.State)));
         }
 
         private void SoundPanel()
         {
             Clear(); var card = Panel(root, Vector2.zero, new Vector2(650, 580));
-            Label(card.transform, "الصوت", new Vector2(0, 220), 44).color = Gold;
+            Label(card.transform, L("الصوت", "Sound"), new Vector2(0, 220), 44).color = Gold;
             Button toggle = null;
-            toggle = Button(card.transform, sound.SoundEnabled ? "كتم الصوت" : "تشغيل الصوت", 86, () =>
-            { sound.ToggleSound(); SetText(toggle.GetComponentInChildren<TextMeshProUGUI>(), sound.SoundEnabled ? "كتم الصوت" : "تشغيل الصوت"); });
-            VolumeSlider(card.transform, "صوت الشخصية", 13, sound.VoiceVolume, sound.SetVoiceVolume);
-            VolumeSlider(card.transform, "الموسيقى", -100, sound.MusicVolume, sound.SetMusicVolume);
-            Select(Button(card.transform, "رجوع", -220, () => Show(game.State)));
+            toggle = Button(card.transform, sound.SoundEnabled ? L("كتم الصوت", "Mute sound") : L("تشغيل الصوت", "Enable sound"), 86, () =>
+            { sound.ToggleSound(); SetText(toggle.GetComponentInChildren<TextMeshProUGUI>(), sound.SoundEnabled ? L("كتم الصوت", "Mute sound") : L("تشغيل الصوت", "Enable sound")); });
+            VolumeSlider(card.transform, L("صوت الشخصية", "Voice volume"), 13, sound.VoiceVolume, sound.SetVoiceVolume);
+            VolumeSlider(card.transform, L("الموسيقى", "Music volume"), -100, sound.MusicVolume, sound.SetMusicVolume);
+            Select(Button(card.transform, L("رجوع", "Back"), -220, () => Show(game.State)));
         }
 
         private void VolumeSlider(Transform parent, string caption, float y, float value, UnityEngine.Events.UnityAction<float> changed)
@@ -420,7 +440,7 @@ namespace Ma3alem
             track.color = new Color(0.3f, 0.5f, 0.5f);
             var handle = Panel(track.transform, Vector2.zero, new Vector2(25, 34)); handle.color = Gold;
             var slider = track.gameObject.AddComponent<Slider>();
-            slider.direction = Slider.Direction.RightToLeft; slider.handleRect = handle.rectTransform;
+            slider.direction = english ? Slider.Direction.LeftToRight : Slider.Direction.RightToLeft; slider.handleRect = handle.rectTransform;
             slider.targetGraphic = handle; slider.value = value;
             slider.onValueChanged.AddListener(changed);
         }

@@ -15,12 +15,17 @@ namespace Ma3alem.Tests
         private bool recordChainFrames;
         private int chainFrame;
         private bool hadBest;
+        private bool hadLanguage;
+        private int savedLanguage;
         private bool savedSound;
         private float savedVoiceVolume;
         private float savedMusicVolume;
         private System.Func<AudioClip> savedMusicLoader;
         [UnitySetUp] public IEnumerator Setup()
         {
+            hadLanguage = PlayerPrefs.HasKey(UIManager.LanguageKey);
+            savedLanguage = PlayerPrefs.GetInt(UIManager.LanguageKey, 0);
+            PlayerPrefs.SetInt(UIManager.LanguageKey, 0);
             savedTotalBest = PlayerPrefs.GetInt(ScoreManager.TotalBestKey, 0); hadTotalBest = PlayerPrefs.HasKey(ScoreManager.TotalBestKey);
             savedBest = PlayerPrefs.GetInt(ScoreManager.BestKey, 0);
             hadBest = PlayerPrefs.HasKey(ScoreManager.BestKey);
@@ -51,6 +56,7 @@ namespace Ma3alem.Tests
             PlayerPrefs.SetFloat("Ma3alem.Voice.v1", savedVoiceVolume);
             PlayerPrefs.SetFloat("Ma3alem.Music.v1", savedMusicVolume);
             AudioManager.LocalPreviewMusicLoader = savedMusicLoader;
+            if (hadLanguage) PlayerPrefs.SetInt(UIManager.LanguageKey, savedLanguage); else PlayerPrefs.DeleteKey(UIManager.LanguageKey);
             PlayerPrefs.Save();
         }
         private AudioSource MusicSource()
@@ -313,6 +319,26 @@ namespace Ma3alem.Tests
                 new UnityEngine.EventSystems.BaseEventData(events), UnityEngine.EventSystems.ExecuteEvents.submitHandler);
             yield return null; yield return null;
             Assert.That(Object.FindFirstObjectByType<GameManager>().State, Is.EqualTo(GameState.Running));
+        }
+        [UnityTest] public IEnumerator EnglishTogglePersistsAcrossScenes()
+        {
+            game.MainMenu(); yield return null; yield return null;
+            GameObject.Find("Language toggle").GetComponent<Button>().onClick.Invoke();
+            yield return null;
+            Assert.That(PlayerPrefs.GetInt(UIManager.LanguageKey), Is.EqualTo(1));
+            var canvas = GameObject.Find("Arabic interface");
+            var play = canvas.transform.Find("Menu buttons").GetComponentsInChildren<Button>()[0];
+            Assert.That(play.GetComponentInChildren<TMPro.TextMeshProUGUI>().text, Is.EqualTo("Play"));
+            play.onClick.Invoke(); yield return null; yield return null;
+            var running = Object.FindFirstObjectByType<GameManager>();
+            running.TogglePause(); yield return null;
+            Assert.That(PlayerPrefs.GetInt(UIManager.LanguageKey), Is.EqualTo(1));
+            var labels = GameObject.Find("Arabic interface").GetComponentsInChildren<TMPro.TextMeshProUGUI>();
+            Assert.That(System.Array.Exists(labels, l => l.text == "Paused"), Is.True);
+            running.MainMenu(); yield return null; yield return null;
+            GameObject.Find("Language toggle").GetComponent<Button>().onClick.Invoke();
+            yield return null;
+            Assert.That(PlayerPrefs.GetInt(UIManager.LanguageKey), Is.Zero);
         }
         [UnityTest] public IEnumerator DeveloperCreditOpensRolesAndReturnsToMenu()
         {

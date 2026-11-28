@@ -33,3 +33,6 @@ A/D or arrows: move; Space: jump; Escape: pause/resume; R: restart after game ov
 
 ## Platforms and content
 Windows x64; browser only after successful WebGL build and testing. No mobile or online leaderboard claims. Fictional comedic theft/smuggling and hookah imagery: answer storefront content questionnaires accurately. See CREDITS.md for third-party assets.
+
+## Pending final-build language review
+The release branch adds optional English interface text, retaining the original Arabic title, slogan, artwork and Saidi recordings. Do not advertise English or mobile support until the actual player passes layout, persistence and device QA.

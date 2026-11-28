@@ -3,6 +3,14 @@ namespace Ma3alem.Tests
 {
     public sealed class RulesTests
     {
+        [TestCase(0.1f, 0.1f, -1)]
+        [TestCase(0.27f, 0.1f, 1)]
+        [TestCase(0.88f, 0.1f, 2)]
+        [TestCase(0.19f, 0.1f, 0)]
+        [TestCase(0.88f, 0.8f, 0)]
+        public void TouchRegionsMatchHud(float x, float y, int action)
+        { Assert.That(PlayerController.TouchAction(x, y), Is.EqualTo(action)); }
+
         [Test] public void PermanentAssiutPlateHasOpaqueContiguousPanels()
         {
             const string path = "Assets/Ma3alem/Art/Environment_Assiut_Static.png";

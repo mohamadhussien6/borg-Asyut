@@ -7,7 +7,7 @@ R=Path.cwd()
 O=R/'Publishing_Ready'
 A=R/'Assets/Ma3alem/Art'
 F=R/'Assets/Ma3alem/Fonts/NotoSans-Regular.ttf'
-sizes={'itch.io':{'Cover_630x500.png':(630,500)},'Game_Jolt':{'Thumbnail_1280x720.png':(1280,720),'Header_2000x500.png':(2000,500)},'CrazyGames':{'Landscape_1920x1080.png':(1920,1080),'Portrait_800x1200.png':(800,1200),'Square_800x800.png':(800,800)}}
+sizes={'itch.io':{'Cover_630x500.png':(630,500)},'Game_Jolt':{'Thumbnail_1280x720.png':(1280,720),'Header_2000x500.png':(2000,500)},'CrazyGames':{'Landscape_1920x1080.png':(1920,1080),'Portrait_800x1200.png':(800,1200),'Square_800x800.png':(800,800)},'Steam':{'Header_920x430.png':(920,430),'Small_462x174.png':(462,174),'Main_1232x706.png':(1232,706),'Vertical_748x896.png':(748,896)}}
 for platform,images in sizes.items():
     folder=O/platform/'Artwork';folder.mkdir(parents=True,exist_ok=True)
     for name,size in images.items():
@@ -23,7 +23,7 @@ for platform,images in sizes.items():
 shared=O/'Shared';shared.mkdir(exist_ok=True)
 shutil.copy2(R/'Media/Weathered Asyut Tower Sign Duo.png',shared/'Owner_Original_Logo.png')
 shutil.copy2(R/'CREDITS.md',shared/'CREDITS.md')
-for rel in ['PLATFORM_REQUIREMENTS.md','RIGHTS_PRIVACY_REVIEW.md']:
+for rel in ['PLATFORM_REQUIREMENTS.md','RIGHTS_PRIVACY_REVIEW.md','OWNER_RELEASE_INPUTS.md','LAUNCH_GATE.md']:
     shutil.copy2(R/'Publishing'/rel,shared/rel)
 shutil.copytree(R/'Media/Screenshots',shared/'Screenshots',dirs_exist_ok=True)
 card=Image.new('RGB',(1920,1080),'#142b35')
