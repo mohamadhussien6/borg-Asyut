@@ -1,6 +1,6 @@
 # Technical documentation
 
-Borg Asyut — برج أسيوط is an endless vertical 2D arcade platformer built in Unity 6000.3.29f1 (C#), targeting Windows x64.
+Borg Asyut — برج أسيوط is an endless vertical 2D arcade platformer built in Unity 6000.3.2f1 (C#), targeting Windows x64.
 
 ## Architecture
 
