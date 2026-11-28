@@ -20,7 +20,7 @@ Fresh native automated gameplay covers all four stages, real jumps, landings, bo
 
 ## Final release review — 2026-11-28
 
-Owner designates the existing Windows archive as the final distribution (v1.0.0).
+Owner designates the existing Windows archive as the final distribution.
 Repository-level checks independently performed on source commit `5f43d4a320f0284c0f073e8279549b09e9a2093f`:
 
 - PASS: complete tree listing; no missing or orphaned Assets metadata paths (386 Assets tree entries).
@@ -34,6 +34,6 @@ These limited checks do not validate GUID contents, serialized object references
 
 ## Final manual acceptance — 2026-11-28
 
-**PASS — creator-reported.** The creator personally tested the final v1.0.0 game and confirmed that everything worked correctly, with no issues reported. This is manual acceptance, not a newly executed automated Unity test suite or an independently witnessed test.
+**PASS — creator-reported.** The creator personally tested the final game and confirmed that everything worked correctly, with no issues reported. This is manual acceptance, not a newly executed automated Unity test suite or an independently witnessed test.
 
 Optional regression checks for future changes: Unity Edit Mode and Play Mode Test Runner; `python Tools/validate_project.py` for source-only checks.
