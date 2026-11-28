@@ -1,9 +1,12 @@
-# Current tasks
+# Project tasks
 
-- Final Egyptian stage names synchronized across runtime, source documentation and promotional media.
-- Floor ranges synchronized to 1–25, 26–55, 56–90 and 91+.
-- Difficulty width factors interpolate continuously; global difficulty never resets at a stage boundary.
-- Historical Edit Mode and Play Mode results precede the patched editor update. Fresh Unity compilation and test results are pending; explicit media/review cases remain opt-in.
-- Previous playable Windows build is retained. Verify any future changes locally before replacing the archive.
-- Keep the original artwork, player physics, scoring, combos and audio unchanged.
-- Preserve Assets, Packages, ProjectSettings and metadata. Do not rerun obsolete art generators.
+**Status: Completed.** No outstanding tasks are required for the current release.
+
+- Final Egyptian stage names and floor ranges synchronized across the project and promotional media.
+- Continuous stage difficulty and camera pressure retained.
+- Final source project and downloadable Windows game manually tested and accepted by the creator; no issues reported.
+- Documentation, credits, license and release materials completed.
+
+Historical automated test results are recorded in [TESTING_CHECKLIST.md](TESTING_CHECKLIST.md). Regression testing is optional unless future changes are made.
+
+For future maintenance, preserve the original artwork, player physics, scoring, combos, audio, Assets, Packages, ProjectSettings and metadata. Verify changes locally before replacing the archive; do not rerun obsolete art generators.
