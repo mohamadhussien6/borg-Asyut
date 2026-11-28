@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong>Engine:</strong> Unity 6000.3.2f1 · <strong>Language:</strong> C# · <strong>Platform:</strong> Windows (x64)
+  <strong>Engine:</strong> Unity 6000.3.29f1 · <strong>Language:</strong> C# · <strong>Platform:</strong> Windows (x64)
 </p>
 
 <p align="center">
@@ -115,4 +115,6 @@ Game Creator, Game Designer, Programmer, Creative Director & Producer.
 
 ## Store release workflow
 
-Build Windows and browser packages from a clean checkout with `Tools/build_store.ps1`. See [verification](Publishing/VERIFICATION.md), [platform requirements](Publishing/PLATFORM_REQUIREMENTS.md), [rights and privacy review](Publishing/RIGHTS_PRIVACY_REVIEW.md), and [launch checklist](Publishing/LAUNCH_GATE.md). Official publication requires a patched Unity editor, final player QA and owner approval. WebGL is a target, not a verified available download.
+The main branch is the independent-game release source. [Release status](Publishing/RELEASE_STATUS.md) distinguishes source checks from player testing. The Source and publishing preparation workflow runs on GitHub-hosted servers and creates a private Publishing_Ready artifact with separate itch.io, Game Jolt and CrazyGames folders. It does not publish the game or start Unity Build Automation. Existing screenshots and trailer footage are historical until replaced by final tested-build captures.
+
+See [verification](Publishing/VERIFICATION.md), [platform requirements](Publishing/PLATFORM_REQUIREMENTS.md), [rights and privacy review](Publishing/RIGHTS_PRIVACY_REVIEW.md), and [launch checklist](Publishing/LAUNCH_GATE.md). Official publication requires a patched Unity editor, final player QA and owner approval. WebGL is a target, not a verified available download.
