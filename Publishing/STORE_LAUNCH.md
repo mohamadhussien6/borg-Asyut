@@ -27,3 +27,28 @@ The export script now resolves the editor from ProjectVersion.txt by default and
 WebGL touch controls are experimental: verify real Android/iOS landscape and tablet devices, simultaneous movement + jump, release/cancel, pausing, rotation, text and audio. Until that succeeds, list desktop only. No SDK, account acceptance, publication or fee is implied.
 
 The optional English UI is selected on the main menu and stored locally. Check both languages on the final players, including Arabic shaping, English text fit, switching, restart and score persistence. The original Arabic branding and voices remain unchanged.
+
+## Actual browser smoke after Web export (Windows)
+
+Install Node.js 22, Chrome, Edge, and Firefox. Use a temporary tools directory to avoid adding dependencies to the Unity project. Open a PowerShell window in the repository and serve the Web build folder over HTTP (replace the timestamp):
+
+```powershell
+python -m http.server 8765 --bind 127.0.0.1 --directory Builds/Store-YYYYMMDD-HHMMSS/Web
+```
+
+In another PowerShell window at the repository root:
+
+```powershell
+$repo = (Get-Location).Path
+$qa = Join-Path $env:TEMP 'borg-browser-qa'
+New-Item -ItemType Directory -Force $qa | Out-Null
+Copy-Item Tools/browser_smoke.cjs $qa
+Push-Location $qa
+try {
+    npm install --no-save playwright
+    npx playwright install firefox
+    node browser_smoke.cjs http://127.0.0.1:8765/ (Join-Path $repo 'Artifacts/browser-smoke')
+} finally { Pop-Location }
+```
+
+Review screenshots and results.json. This script checks loading/resource errors and sends keyboard input, but does not assert scene state, audio, physics, score persistence, mobile behavior or portal approval. Missing browsers are failures, not skips. Close the HTTP server after testing.

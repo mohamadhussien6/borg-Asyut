@@ -20,3 +20,6 @@
 - [ ] Paste approved bilingual listing, platform, price, support contact, language and content disclosures. Draft preview before public listing.
 - [ ] CrazyGames: initial download <= 50 MB, cover formats/preview video, basic review; full launch requires SDK. Poki: submit for review, verify SDK, mobile and agreement/exclusivity before distributing there.
 - [ ] Create new versioned GitHub Release with approved tested binaries; preserve prior release except unwanted academic attachment. Publish only after owner approval.
+
+- [ ] Verify optional English UI language switch, persistence and text fit. Preserve Arabic title, slogan and recorded voices. Review real touch gestures on iOS/Android/tablets; automated boundary tests do not replace devices.
+- [ ] Run Tools/browser_smoke.cjs against the actual Web export; retain browser screenshots and logs. Human portal/device acceptance is separate.
