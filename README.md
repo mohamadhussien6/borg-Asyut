@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://github.com/user-attachments/assets/f6ad54ed-5cd2-418e-8377-16f50c50745b"><img src="https://img.shields.io/badge/Watch_Trailer-94701E?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="Watch Trailer" height="32"></a>
   &nbsp;
-  <a href="https://github.com/mohamadhussien6/borg-Asyut/releases/latest/download/Borg_Asyut_Windows.zip"><img src="https://img.shields.io/badge/Download_for_Windows_(64_MB)-94701E?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDExdjExSDB6TTEzIDBoMTF2MTFIMTN6TTAgMTNoMTF2MTFIMHpNMTMgMTNoMTF2MTFIMTN6Ii8%2BPC9zdmc%2B" alt="Download for Windows (64 MB)" height="32"></a>
+  <a href="https://github.com/mohamadhussien6/borg-Asyut/releases/download/game/Borg_Asyut_Windows.zip"><img src="https://img.shields.io/badge/Download_for_Windows_(64_MB)-94701E?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDExdjExSDB6TTEzIDBoMTF2MTFIMTN6TTAgMTNoMTF2MTFIMHpNMTMgMTNoMTF2MTFIMTN6Ii8%2BPC9zdmc%2B" alt="Download for Windows (64 MB)" height="32"></a>
 </p>
 
 https://github.com/user-attachments/assets/f6ad54ed-5cd2-418e-8377-16f50c50745b
@@ -81,9 +81,9 @@ https://github.com/user-attachments/assets/f6ad54ed-5cd2-418e-8377-16f50c50745b
 
 ## تشغيل نسخة ويندوز · Play on Windows
 
-اسم الملف التنفيذي في النسخ الجديدة هو `Borg Asyut.exe`. فك الأرشيف بالكامل واترك مجلد البيانات وملف `UnityPlayer.dll` بجواره. رابط التنزيل القديم محفوظ لحين توفير بديل مختبر؛ محتواه يسبق تحديث الهوية الحالي.
+اسم الملف التنفيذي في النسخ الجديدة هو `Borg Asyut.exe`. فك الأرشيف بالكامل واترك مجلد البيانات وملف `UnityPlayer.dll` بجواره. نسخة التحميل المتاحة على GitHub تسبق تحديث الهوية الحالي.
 
-New builds use `Borg Asyut.exe`. Keep the matching Data directory, `UnityPlayer.dll` and runtime folders beside it. The existing public download is retained as an archive until a tested replacement can be approved; it predates this branding update.
+New builds use `Borg Asyut.exe`. Keep the matching Data directory, `UnityPlayer.dll` and runtime folders beside it. The available GitHub download predates this branding update.
 
 ## فتح المشروع · Open the project
 
@@ -111,10 +111,4 @@ New builds use `Borg Asyut.exe`. Keep the matching Data directory, `UnityPlayer.
 
 Game Creator, Game Designer, Programmer, Creative Director & Producer.
 
-[Credits and third-party notices](CREDITS.md) · [Store listing](Publishing/STORE_COPY.md) · [Release preparation](Publishing/STORE_LAUNCH.md).
-
-## Store release workflow
-
-The main branch is the independent-game release source. [Release status](Publishing/RELEASE_STATUS.md) distinguishes source checks from player testing. The Source and publishing preparation workflow runs on GitHub-hosted servers and creates a private Publishing_Ready artifact with separate itch.io, Game Jolt and CrazyGames folders. It does not publish the game or start Unity Build Automation. Existing screenshots and trailer footage are historical until replaced by final tested-build captures.
-
-See [verification](Publishing/VERIFICATION.md), [platform requirements](Publishing/PLATFORM_REQUIREMENTS.md), [rights and privacy review](Publishing/RIGHTS_PRIVACY_REVIEW.md), and [launch checklist](Publishing/LAUNCH_GATE.md). Official publication requires a patched Unity editor, final player QA and owner approval. WebGL is a target, not a verified available download.
+[Credits and third-party notices](CREDITS.md).
