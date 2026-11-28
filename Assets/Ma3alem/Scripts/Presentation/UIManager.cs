@@ -250,6 +250,32 @@ namespace Ma3alem
             zoneLabel.color = new Color(1f, 0.90f, 0.65f);
             comboLabel = Label(root, "", new Vector2(0, 205), 26);
             ShowCombo(game.Scores.Combo.Count);
+            if (PlayerController.TouchControlsAvailable)
+            {
+                TouchHint("Touch left", "◀", 0.04f, 0.18f);
+                TouchHint("Touch right", "▶", 0.20f, 0.34f);
+                TouchHint("Touch jump", "اقفز", 0.78f, 0.96f);
+            }
+        }
+
+        private void TouchHint(string name, string caption, float minX, float maxX)
+        {
+            var image = Panel(root, Vector2.zero, Vector2.zero);
+            image.name = name;
+            image.sprite = buttonSprite;
+            image.color = new Color(1, 1, 1, 0.82f);
+            image.raycastTarget = false;
+            var rect = image.rectTransform;
+            rect.anchorMin = new Vector2(minX, 0.04f);
+            rect.anchorMax = new Vector2(maxX, 0.22f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var label = Label(rect, caption, Vector2.zero, 30);
+            label.color = Color.white;
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 14; label.fontSizeMax = 30;
         }
 
         private void CreateDangerMeter()
@@ -367,11 +393,11 @@ namespace Ma3alem
         {
             Clear(); var card = Panel(root, Vector2.zero, new Vector2(800, 600));
             Label(card.transform, "طريقة اللعب", new Vector2(0, 220), 36).color = Gold;
-            Label(card.transform, "اتحرك بالأسهم أو بالحروف A و D", new Vector2(0, 126), 22);
-            Label(card.transform, "اضغط مسافة للقفز... وطوّل الضغطة علشان تعلى", new Vector2(0, 65), 21);
+            Label(card.transform, PlayerController.TouchControlsAvailable ? "اتحرك بأزرار اليمين والشمال" : "اتحرك بالأسهم أو بالحروف A و D", new Vector2(0, 126), 22);
+            Label(card.transform, PlayerController.TouchControlsAvailable ? "اضغط زر القفز وطوّل الضغطة علشان تعلى" : "اضغط مسافة للقفز... وطوّل الضغطة علشان تعلى", new Vector2(0, 65), 21);
             Label(card.transform, "اجري أسرع واقفز أعلى... واعمل شقلباظ!", new Vector2(0, 4), 22);
             Label(card.transform, "الكاميرا بتطلع... لو وقعت تحتها اللعبة بتخلص", new Vector2(0, -57), 21);
-            Label(card.transform, "Esc للإيقاف | Alt + Enter لملء الشاشة", new Vector2(0, -118), 21);
+            Label(card.transform, PlayerController.TouchControlsAvailable ? "اضغط إيقاف علشان توقف اللعبة" : "Esc للإيقاف | Alt + Enter لملء الشاشة", new Vector2(0, -118), 21);
             Select(Button(card.transform, "رجوع", -225, () => Show(game.State)));
         }
 

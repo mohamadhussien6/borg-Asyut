@@ -1,18 +1,22 @@
 # Run from any directory with Unity closed. Requires Git LFS and Python 3.11+.
 param(
     [ValidateSet("Windows", "Web", "Both")][string]$Target = "Both",
-    [string]$Unity = "C:\Program Files\Unity\Hub\Editor\6000.3.2f1\Editor\Unity.exe"
+    [string]$Unity = ""
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Push-Location $Root
 $PreviousOutput = $env:BORG_STORE_OUTPUT
 try {
-    if (!(Test-Path -LiteralPath $Unity -PathType Leaf)) {
-        $StandaloneEditor = "C:\Program Files\Unity 6000.3.2f1\Editor\Unity.exe"
-        if (Test-Path -LiteralPath $StandaloneEditor -PathType Leaf) { $Unity = $StandaloneEditor }
+    $Pinned = [regex]::Match((Get-Content ProjectSettings/ProjectVersion.txt -Raw), '(?m)^m_EditorVersion:\s*(\S+)').Groups[1].Value
+    if (!$Pinned) { throw "Missing pinned Unity version." }
+    if (!$Unity) { $Unity = Join-Path $env:ProgramFiles "Unity\Hub\Editor\$Pinned\Editor\Unity.exe" }
+    if (!(Test-Path -LiteralPath $Unity -PathType Leaf)) { throw "Install Unity $Pinned and matching build modules, or pass its actual -Unity path." }
+    $Unity = (Resolve-Path -LiteralPath $Unity).Path
+    $Reported = (Get-Item -LiteralPath $Unity).VersionInfo.ProductVersion
+    if ($Reported -notmatch [regex]::Escape($Pinned)) {
+        throw "Unity executable reports '$Reported', expected $Pinned. Verify the exact patched editor before building."
     }
-    if (!(Test-Path -LiteralPath $Unity -PathType Leaf)) { throw "Unity not found. Pass -Unity with the correct executable." }
     git lfs pull
     if ($LASTEXITCODE -ne 0) { throw "Git LFS pull failed." }
     git lfs fsck
@@ -26,7 +30,7 @@ try {
     if ((Test-Path $Output) -or (Test-Path $Artifacts)) { throw "Output already exists." }
     New-Item -ItemType Directory -Path $Output, $Artifacts | Out-Null
     $env:BORG_STORE_OUTPUT = $Output
-    python -B -m unittest discover -s Tools -p test_package_store.py
+    python -B -m unittest discover -s Tools -p 'test_*.py'
     if ($LASTEXITCODE -ne 0) { throw "Packaging unit tests failed." }
     foreach ($Mode in @("EditMode", "PlayMode")) {
         $Results = Join-Path $Artifacts "$Mode.xml"
@@ -48,6 +52,10 @@ try {
         $Zip = Join-Path $Artifacts "Borg_Asyut_$T.zip"
         python -B Tools/package_store.py $Platform (Join-Path $Output $T) $Zip
         if ($LASTEXITCODE -ne 0) { throw "$T packaging failed." }
+        if ($T -eq "Web") {
+            python -B Tools/audit_web_package.py $Zip --output (Join-Path $Artifacts "WEB_PORTAL_REPORT.json")
+            if ($LASTEXITCODE -ne 0) { throw "Web package audit failed." }
+        }
     }
     $Status = git status --porcelain
     $UnityVersion = (Get-Item -LiteralPath $Unity).VersionInfo.ProductVersion

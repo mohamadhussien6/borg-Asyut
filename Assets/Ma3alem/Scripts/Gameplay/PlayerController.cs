@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Ma3alem
@@ -63,6 +64,9 @@ namespace Ma3alem
         private GameManager game;
         private ContactFilter2D groundFilter;
         private float movement;
+        private readonly Dictionary<int, int> touchActions = new Dictionary<int, int>();
+        private bool touchJumpHeld;
+        public static bool TouchControlsAvailable => Application.platform == RuntimePlatform.WebGLPlayer && Input.touchSupported;
         private bool released;
         private float takeoffHeight;
         private float peakHeight;
@@ -134,15 +138,50 @@ namespace Ma3alem
         {
             if (state == GameState.Running) return;
             movement = 0; released = false;
+            touchActions.Clear(); touchJumpHeld = false;
             timing.CancelPress();
         }
 
         private void ReadInput()
         {
-            SetMove((Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) ? 1 : 0)
-                - (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? 1 : 0));
-            if (Input.GetKeyDown(KeyCode.Space)) PressJump();
-            if (Input.GetKeyUp(KeyCode.Space)) ReleaseJump();
+            bool left = Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow);
+            bool right = Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow);
+            bool jumping = false;
+            bool previousTouchJump = touchJumpHeld;
+            if (TouchControlsAvailable)
+            {
+                if (Input.touchCount == 0) touchActions.Clear();
+                for (int i = 0; i < Input.touchCount; i++)
+                {
+                    Touch touch = Input.GetTouch(i);
+                    if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
+                    { touchActions.Remove(touch.fingerId); continue; }
+                    if (touch.phase == TouchPhase.Began)
+                    {
+                        int action = TouchAction(touch.position.x / Screen.width, touch.position.y / Screen.height);
+                        if (action != 0) touchActions[touch.fingerId] = action;
+                    }
+                    if (!touchActions.TryGetValue(touch.fingerId, out int held)) continue;
+                    left |= held == -1; right |= held == 1; jumping |= held == 2;
+                }
+            }
+            else touchActions.Clear();
+            SetMove((right ? 1 : 0) - (left ? 1 : 0));
+            touchJumpHeld = jumping;
+            if ((Input.GetKeyDown(KeyCode.Space) && !previousTouchJump) ||
+                (jumping && !previousTouchJump && !Input.GetKey(KeyCode.Space))) PressJump();
+            if (!jumping && !Input.GetKey(KeyCode.Space) &&
+                (Input.GetKeyUp(KeyCode.Space) || previousTouchJump)) ReleaseJump();
+        }
+
+        // Shared normalized hit regions correspond to the WebGL HUD anchors.
+        public static int TouchAction(float x, float y)
+        {
+            if (y < 0.04f || y > 0.22f) return 0;
+            if (x >= 0.04f && x <= 0.18f) return -1;
+            if (x >= 0.20f && x <= 0.34f) return 1;
+            if (x >= 0.78f && x <= 0.96f) return 2;
+            return 0;
         }
 
         public void SetMove(float direction) { movement = Mathf.Clamp(direction, -1, 1); }

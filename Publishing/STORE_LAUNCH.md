@@ -19,3 +19,9 @@ Windows requires Borg Asyut.exe, matching Borg Asyut_Data and UnityPlayer.dll. W
 Before upload review [verification](VERIFICATION.md), [rights/privacy](RIGHTS_PRIVACY_REVIEW.md) and [launch gate](LAUNCH_GATE.md). Preview Web over HTTP and on the actual portal; verify audio unlock, focus, Escape, restart, fullscreen, persistence, download size, memory and console errors. Generic WebGL is not proof of Poki integration or mobile support.
 
 The academic PDF was removed from the old GitHub Release on 2026-11-28 after a checksum-verified private backup. Its playable Windows ZIP was retained. No new public release or storefront listing is approved.
+
+## Patched export and package checks
+
+The export script now resolves the editor from ProjectVersion.txt by default and refuses a mismatched executable; the Unity build method separately checks Application.unityVersion. Install the pinned editor and matching Windows and Web modules first. A web export generates WEB_PORTAL_REPORT.json; size checks are conservative and do not constitute approval, network measurement or browser QA. For itch.io check extracted ZIP limits; for CrazyGames Basic without SDK check total extracted payload <= 50 MB. An oversized CrazyGames package can still be a valid itch.io package. Do not confuse ZIP compression with network transfer.
+
+WebGL touch controls are experimental: verify real Android/iOS landscape and tablet devices, simultaneous movement + jump, release/cancel, pausing, rotation, text and audio. Until that succeeds, list desktop only. No SDK, account acceptance, publication or fee is implied.

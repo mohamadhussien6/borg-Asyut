@@ -17,6 +17,11 @@ namespace Ma3alem.Editor
 
         private static void Build(BuildTarget target)
         {
+            var versionLine = File.ReadLines("ProjectSettings/ProjectVersion.txt")
+                .First(line => line.StartsWith("m_EditorVersion: ", StringComparison.Ordinal));
+            var pinnedVersion = versionLine.Substring("m_EditorVersion: ".Length).Trim();
+            if (Application.unityVersion != pinnedVersion)
+                throw new InvalidOperationException("Use the exact pinned Unity editor: " + pinnedVersion);
             if (!BuildPipeline.IsBuildTargetSupported(BuildPipeline.GetBuildTargetGroup(target), target))
                 throw new InvalidOperationException("Install Unity build support for " + target);
             if (EditorUserBuildSettings.activeBuildTarget != target)
