@@ -16,7 +16,7 @@ Both scenes and route defaults use 0, 26, 56 and 91. Sprite GUIDs, import settin
 
 ## Gameplay and media
 
-Fresh native automated gameplay covers all four stages, real jumps, landings, both wall rebounds and combos. Promotional frames are read directly from Unity rendering. The 30-second trailer, screenshots and comparison use the final stage names. Earlier owner-reported manual acceptance predates this update; a new human listening/feel review is not claimed.
+Fresh native automated gameplay covers all four stages, real jumps, landings, both wall rebounds and combos. Promotional frames are read directly from Unity rendering. The 30-second trailer, screenshots and comparison use the final stage names. The creator subsequently confirmed successful manual testing of the final version; see below.
 
 ## Final release review — 2026-11-28
 
@@ -32,4 +32,8 @@ Repository-level checks independently performed on source commit `5f43d4a320f028
 
 These limited checks do not validate GUID contents, serialized object references, Unity compilation, gameplay or the distributed ZIP itself. No fresh Unity test run is claimed; 23 Edit Mode and 40 Play Mode passes (13 explicit skips) above are historical results.
 
-For a fresh local check, open the project in Unity 6000.3.29f1, run Edit Mode and Play Mode in the Test Runner, then launch the final Windows ZIP after extracting it. Check movement/jumping, wall rebounds, stage transitions, pause/resume, game over/restart, saved high score, audio and credits. Record actual results here. Optional source-only check: `python Tools/validate_project.py`.
+## Final manual acceptance — 2026-11-28
+
+**PASS — creator-reported.** The creator personally tested the final v1.0.0 game and confirmed that everything worked correctly, with no issues reported. This is manual acceptance, not a newly executed automated Unity test suite or an independently witnessed test.
+
+Optional regression checks for future changes: Unity Edit Mode and Play Mode Test Runner; `python Tools/validate_project.py` for source-only checks.
