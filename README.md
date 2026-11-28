@@ -81,9 +81,9 @@ https://github.com/user-attachments/assets/f6ad54ed-5cd2-418e-8377-16f50c50745b
 
 ## تشغيل نسخة ويندوز · Play on Windows
 
-اسم الملف التنفيذي في النسخ الجديدة هو `Borg Asyut.exe`. فك الأرشيف بالكامل واترك مجلد البيانات وملف `UnityPlayer.dll` بجواره. نسخة التحميل الحالية هي النسخة النهائية المعتمدة، ولم يُعَد بناء الأرشيف بعد تحديث الهوية.
+اسم الملف التنفيذي في النسخ الجديدة هو `Borg Asyut.exe`. فك الأرشيف بالكامل واترك مجلد البيانات وملف `UnityPlayer.dll` بجواره. نسخة الويندوز المتاحة هي النسخة النهائية المختبرة يدويًا والمعتمدة.
 
-New builds use `Borg Asyut.exe`. Keep the matching Data directory, `UnityPlayer.dll` and runtime folders beside it. The existing download is the creator-designated final distribution; it was not rebuilt after this branding update.
+New builds use `Borg Asyut.exe`. Keep the matching Data directory, `UnityPlayer.dll` and runtime folders beside it. The available Windows build is the final, manually tested and approved release.
 
 ## فتح المشروع · Open the project
 

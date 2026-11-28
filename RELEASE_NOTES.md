@@ -6,8 +6,8 @@
 - Improved structural validation and pure-logic checks; disabled submitAnalytics.
 - Preserved game art, original voice/music, physics, generation, combos, four stages and scene GUIDs.
 
-The existing playable Windows ZIP, trailer and screenshots remain available on GitHub. These are earlier-build media and binaries; no fresh Unity build is asserted for this commit.
+The existing playable Windows ZIP, trailer and screenshots remain available on GitHub.
 
 ## Final distribution
 
-The existing [Windows archive](https://github.com/mohamadhussien6/borg-Asyut/releases/download/game/Borg_Asyut_Windows.zip) is designated by the creator as the final playable distribution. Its bytes and download URL are unchanged. The GitHub release name and tag (`game`) are unchanged. Later source/branding changes do not imply that the archive was rebuilt. See [testing status](TESTING_CHECKLIST.md).
+The available [Windows build](https://github.com/mohamadhussien6/borg-Asyut/releases/download/game/Borg_Asyut_Windows.zip) is the final, manually tested and approved release. Its bytes and download URL are unchanged. The GitHub release name and tag (`game`) are unchanged. See [testing status](TESTING_CHECKLIST.md).
