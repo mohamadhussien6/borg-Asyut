@@ -81,9 +81,9 @@ https://github.com/user-attachments/assets/f6ad54ed-5cd2-418e-8377-16f50c50745b
 
 ## تشغيل نسخة ويندوز · Play on Windows
 
-اسم الملف التنفيذي في النسخ الجديدة هو `Borg Asyut.exe`. فك الأرشيف بالكامل واترك مجلد البيانات وملف `UnityPlayer.dll` بجواره. نسخة التحميل المتاحة على GitHub تسبق تحديث الهوية الحالي.
+اسم الملف التنفيذي في النسخ الجديدة هو `Borg Asyut.exe`. فك الأرشيف بالكامل واترك مجلد البيانات وملف `UnityPlayer.dll` بجواره. نسخة التحميل الحالية هي النسخة النهائية المعتمدة (v1.0.0)، ولم يُعَد بناء الأرشيف بعد تحديث الهوية.
 
-New builds use `Borg Asyut.exe`. Keep the matching Data directory, `UnityPlayer.dll` and runtime folders beside it. The available GitHub download predates this branding update.
+New builds use `Borg Asyut.exe`. Keep the matching Data directory, `UnityPlayer.dll` and runtime folders beside it. The existing download is the creator-designated final distribution (v1.0.0); it was not rebuilt after this branding update.
 
 ## فتح المشروع · Open the project
 
@@ -97,6 +97,10 @@ New builds use `Borg Asyut.exe`. Keep the matching Data directory, `UnityPlayer.
 السكربتات الأساسية داخل `Assets/Ma3alem/Scripts`: ‏PlayerController وPlatformSpawner وCameraFollow وScoreManager وGameManager وAudioManager وUIManager، ومعها BuildingBackdrop لعرض العمارات. المشاهد والرسومات والخطوط والصوت والـPrefabs موجودة داخل `Assets`، وإعدادات المشروع والحزم داخل `ProjectSettings` و`Packages`. الاختبارات داخل `Assets/Ma3alem/Tests`.
 
 `Assets/Ma3alem/Scripts` contains PlayerController, PlatformSpawner, CameraFollow, ScoreManager, GameManager, AudioManager and UIManager, plus the BuildingBackdrop presentation helper. Scenes, prefabs, artwork, fonts and audio remain under `Assets`; project configuration and packages are in `ProjectSettings` and `Packages`. Tests are in `Assets/Ma3alem/Tests`.
+
+## التوثيق · Documentation
+
+[Technical documentation](Documentation/Technical.md) · [Testing status](TESTING_CHECKLIST.md) · [Release notes](RELEASE_NOTES.md) · [License](LICENSE)
 
 ## الأصول والتراخيص · Assets and attribution
 

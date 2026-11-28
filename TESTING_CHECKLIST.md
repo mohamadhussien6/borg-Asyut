@@ -17,3 +17,19 @@ Both scenes and route defaults use 0, 26, 56 and 91. Sprite GUIDs, import settin
 ## Gameplay and media
 
 Fresh native automated gameplay covers all four stages, real jumps, landings, both wall rebounds and combos. Promotional frames are read directly from Unity rendering. The 30-second trailer, screenshots and comparison use the final stage names. Earlier owner-reported manual acceptance predates this update; a new human listening/feel review is not claimed.
+
+## Final release review — 2026-11-28
+
+Owner designates the existing Windows archive as the final distribution (v1.0.0).
+Repository-level checks independently performed on source commit `5f43d4a320f0284c0f073e8279549b09e9a2093f`:
+
+- PASS: complete tree listing; no missing or orphaned Assets metadata paths (386 Assets tree entries).
+- PASS: all eight runtime C# scripts are present.
+- PASS: MainMenu and Gameplay exist and are registered in EditorBuildSettings.
+- PASS: Packages/manifest.json and Documentation/PackageReferences.json parse as JSON.
+- PASS: relative README image/document links resolve in the repository tree.
+- PASS: nine WAV voice recordings are present.
+
+These limited checks do not validate GUID contents, serialized object references, Unity compilation, gameplay or the distributed ZIP itself. No fresh Unity test run is claimed; 23 Edit Mode and 40 Play Mode passes (13 explicit skips) above are historical results.
+
+For a fresh local check, open the project in Unity 6000.3.29f1, run Edit Mode and Play Mode in the Test Runner, then launch the final Windows ZIP after extracting it. Check movement/jumping, wall rebounds, stage transitions, pause/resume, game over/restart, saved high score, audio and credits. Record actual results here. Optional source-only check: `python Tools/validate_project.py`.
