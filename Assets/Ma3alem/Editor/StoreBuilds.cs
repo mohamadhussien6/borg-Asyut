@@ -22,6 +22,8 @@ namespace Ma3alem.Editor
             var pinnedVersion = versionLine.Substring("m_EditorVersion: ".Length).Trim();
             if (Application.unityVersion != pinnedVersion)
                 throw new InvalidOperationException("Use the exact pinned Unity editor: " + pinnedVersion);
+            if (pinnedVersion == "6000.3.2f1")
+                Debug.LogWarning("Private review candidate: installed editor predates reviewed security fixes. Public launch is not approved.");
             if (!BuildPipeline.IsBuildTargetSupported(BuildPipeline.GetBuildTargetGroup(target), target))
                 throw new InvalidOperationException("Install Unity build support for " + target);
             if (EditorUserBuildSettings.activeBuildTarget != target)

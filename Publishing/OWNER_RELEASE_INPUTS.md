@@ -14,7 +14,7 @@ Keep private evidence outside the public repository. Do not paste license files,
 
 ## Manual launch order
 
-1. Export exact patched editor Windows + Web and verify checksums, ZIP audit and actual players. Test native on a clean PC; browser Chrome, Edge, Firefox and mobile separately. Capture final real screenshots and video.
+1. First export private Windows + Web candidates on the installed editor and verify checksums, ZIP audit and actual players. The public security gate still requires a patched editor and re-export. Test native on a clean PC; browser Chrome, Edge, Firefox and mobile separately. Capture final real screenshots and video.
 2. Prepare unpublished drafts on itch.io and Game Jolt; test the browser preview and downloaded Windows package. Review rights, content and privacy; publish only on owner approval.
 3. CrazyGames Basic: check static package report and actual network/download performance, cover and video; submit for review. Full launch: integrate official SDK after acceptance, retest. The current Arabic-only UI and Icy Tower inspiration may affect acceptance; review English localization and originality rather than claiming approval.
 4. Poki: test desktop, mobile and tablet including multitouch; review partnership terms, SDK and exclusivity first. Do not claim mobile support before device QA.

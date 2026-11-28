@@ -10,13 +10,20 @@ $PreviousOutput = $env:BORG_STORE_OUTPUT
 try {
     $Pinned = [regex]::Match((Get-Content ProjectSettings/ProjectVersion.txt -Raw), '(?m)^m_EditorVersion:\s*(\S+)').Groups[1].Value
     if (!$Pinned) { throw "Missing pinned Unity version." }
-    if (!$Unity) { $Unity = Join-Path $env:ProgramFiles "Unity\Hub\Editor\$Pinned\Editor\Unity.exe" }
+    if (!$Unity) {
+        $Unity = Join-Path $env:ProgramFiles "Unity\Hub\Editor\$Pinned\Editor\Unity.exe"
+        if (!(Test-Path -LiteralPath $Unity -PathType Leaf)) {
+            $Unity = Join-Path $env:ProgramFiles "Unity $Pinned\Editor\Unity.exe"
+        }
+    }
     if (!(Test-Path -LiteralPath $Unity -PathType Leaf)) { throw "Install Unity $Pinned and matching build modules, or pass its actual -Unity path." }
     $Unity = (Resolve-Path -LiteralPath $Unity).Path
     $Reported = (Get-Item -LiteralPath $Unity).VersionInfo.ProductVersion
     if ($Reported -notmatch [regex]::Escape($Pinned)) {
-        throw "Unity executable reports '$Reported', expected $Pinned. Verify the exact patched editor before building."
+        throw "Unity executable reports '$Reported', expected $Pinned. Use the exact project editor before building."
     }
+    $LegacyReview = $Pinned -eq '6000.3.2f1'
+    if ($LegacyReview) { Write-Warning 'Installed editor predates reviewed security fixes. Outputs are private review candidates only.' }
     git lfs pull
     if ($LASTEXITCODE -ne 0) { throw "Git LFS pull failed." }
     git lfs fsck
@@ -49,7 +56,8 @@ try {
         $Process = Start-Process -FilePath $Unity -ArgumentList $Args -WindowStyle Hidden -Wait -PassThru
         if ($Process.ExitCode -ne 0 -or !(Select-String -LiteralPath $Log -SimpleMatch "Store build succeeded:" -Quiet)) { throw "$T build failed; check $Log" }
         $Platform = $T.ToLowerInvariant()
-        $Zip = Join-Path $Artifacts "Borg_Asyut_$T.zip"
+        $Suffix = if ($LegacyReview) { "_REVIEW_CANDIDATE" } else { "" }
+        $Zip = Join-Path $Artifacts "Borg_Asyut_$T$Suffix.zip"
         python -B Tools/package_store.py $Platform (Join-Path $Output $T) $Zip
         if ($LASTEXITCODE -ne 0) { throw "$T packaging failed." }
         if ($T -eq "Web") {
@@ -59,7 +67,7 @@ try {
     }
     $Status = git status --porcelain
     $UnityVersion = (Get-Item -LiteralPath $Unity).VersionInfo.ProductVersion
-    @("source_commit=$Commit", "unity=$UnityVersion", "targets=$($Targets -join ',')", "validation=EditMode, PlayMode, build and packaging; human QA pending", "working_tree_after_build=$($Status -join '; ')") | Set-Content -LiteralPath (Join-Path $Artifacts "BUILD_INFO.txt") -Encoding UTF8
+    @("source_commit=$Commit", "unity=$UnityVersion", "targets=$($Targets -join ',')", "validation=EditMode, PlayMode, build and packaging; human QA pending", "public_launch_approved=false", "legacy_editor_review_only=$LegacyReview", "working_tree_after_build=$($Status -join '; ')") | Set-Content -LiteralPath (Join-Path $Artifacts "BUILD_INFO.txt") -Encoding UTF8
     Write-Host "Packages and logs: $Artifacts"
     Write-Host "Do not upload until the launch checklist is signed off."
 } finally {

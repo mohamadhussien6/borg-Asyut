@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong>Engine:</strong> Unity 6000.3.29f1 · <strong>Language:</strong> C# · <strong>Platform:</strong> Windows (x64)
+  <strong>Engine:</strong> Unity 6000.3.2f1 (local review) · <strong>Language:</strong> C# · <strong>Platform:</strong> Windows (x64)
 </p>
 
 <p align="center">
